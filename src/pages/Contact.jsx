@@ -31,13 +31,13 @@ const contactDetails = [
 
 export default function Contact() {
   return (
-    <Box sx={{ py: { xs: 8, md: 12 } }}>
-      <Container maxWidth="lg">
+    <Box sx={{ py: { xs: 10, md: 16 } }}>
+      <Container maxWidth="lg" sx={{ px: { xs: 3, md: 6 } }}>
 
         {/* Header */}
         <Box
           sx={{
-            mb: 8,
+            mb: 12,
             animation: 'fadeUp 0.6s ease both',
             '@keyframes fadeUp': {
               from: { opacity: 0, transform: 'translateY(24px)' },
@@ -45,10 +45,10 @@ export default function Contact() {
             },
           }}
         >
-          <Typography variant="overline" color="primary.main" display="block" sx={{ mb: 1 }}>
+          <Typography variant="overline" color="primary.main" display="block" sx={{ mb: 2 }}>
             Contact
           </Typography>
-          <Typography variant="h2" sx={{ mb: 3 }}>
+          <Typography variant="h2" sx={{ mb: 4 }}>
             Let's Talk
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 480, fontSize: '1.0625rem', lineHeight: 1.75 }}>
@@ -57,11 +57,11 @@ export default function Contact() {
           </Typography>
         </Box>
 
-        <Grid container spacing={5}>
+        <Grid container spacing={6}>
           {/* Contact info */}
           <Grid item xs={12} md={5}>
             <Box sx={{ animation: 'fadeUp 0.6s ease 100ms both' }}>
-              <Stack spacing={3} sx={{ mb: 5 }}>
+              <Stack spacing={3} sx={{ mb: 6 }}>
                 {contactDetails.map(({ icon, label, value, href }) => (
                   <Paper
                     key={label}
@@ -140,7 +140,7 @@ export default function Contact() {
               component="form"
               onSubmit={(e) => e.preventDefault()}
               sx={{
-                p: { xs: 3, md: 4 },
+                p: { xs: 4, md: 5 },
                 background: '#161B22',
                 border: '1px solid rgba(91,155,213,0.12)',
                 borderRadius: 3,

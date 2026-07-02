@@ -13,9 +13,9 @@ export default function Home() {
   const [activeCategory, setActiveCategory] = useState('All');
   const navigate = useNavigate();
 
-  const filtered = activeCategory === 'All'
+  const filtered = (activeCategory === 'All'
     ? projects
-    : projects.filter((p) => p.category === activeCategory);
+    : projects.filter((p) => p.category === activeCategory)).slice(0, 4);
 
   return (
     <Box>
@@ -62,10 +62,10 @@ export default function Home() {
           }}
         />
 
-        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, px: { xs: 3, md: 6 } }}>
           <Box
             sx={{
-              maxWidth: 720,
+              maxWidth: 760,
               animation: 'heroFade 0.8s ease both',
               '@keyframes heroFade': {
                 from: { opacity: 0, transform: 'translateY(32px)' },
@@ -77,7 +77,7 @@ export default function Home() {
               variant="overline"
               sx={{
                 color: 'primary.main',
-                mb: 2,
+                mb: 3,
                 display: 'block',
                 animation: 'heroFade 0.6s ease both',
               }}
@@ -88,7 +88,7 @@ export default function Home() {
             <Typography
               variant="h1"
               sx={{
-                mb: 3,
+                mb: 4,
                 animation: 'heroFade 0.7s ease both',
                 animationDelay: '80ms',
                 background: 'linear-gradient(135deg, #E6EDF3 0%, #84B9E8 100%)',
@@ -104,8 +104,8 @@ export default function Home() {
               variant="body1"
               color="text.secondary"
               sx={{
-                mb: 4,
-                maxWidth: 560,
+                mb: 6,
+                maxWidth: 580,
                 fontSize: '1.125rem',
                 lineHeight: 1.75,
                 animation: 'heroFade 0.7s ease both',
@@ -147,10 +147,10 @@ export default function Home() {
             {/* Stats row */}
             <Stack
               direction="row"
-              gap={4}
+              gap={6}
               sx={{
-                mt: 6,
-                pt: 4,
+                mt: 10,
+                pt: 6,
                 borderTop: '1px solid rgba(91,155,213,0.12)',
                 animation: 'heroFade 0.7s ease both',
                 animationDelay: '320ms',
@@ -178,24 +178,24 @@ export default function Home() {
       {/* Projects */}
       <Box
         id="projects"
-        sx={{ py: { xs: 8, md: 12 } }}
+        sx={{ py: { xs: 10, md: 16 } }}
       >
-        <Container maxWidth="lg">
-          <Box sx={{ mb: 6 }}>
-            <Typography variant="overline" color="primary.main" display="block" sx={{ mb: 1 }}>
+        <Container maxWidth="lg" sx={{ px: { xs: 3, md: 6 } }}>
+          <Box sx={{ mb: 8 }}>
+            <Typography variant="overline" color="primary.main" display="block" sx={{ mb: 2 }}>
               Portfolio
             </Typography>
-            <Typography variant="h2" sx={{ mb: 2 }}>
+            <Typography variant="h2" sx={{ mb: 3 }}>
               Featured Projects
             </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 480 }}>
+            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 520, fontSize: '1.0625rem', lineHeight: 1.75 }}>
               A selection of restoration and engineering work spanning classic American muscle,
               Japanese imports, and British off-roaders.
             </Typography>
           </Box>
 
           {/* Filter chips */}
-          <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: 5 }}>
+          <Stack direction="row" flexWrap="wrap" gap={1.5} sx={{ mb: 8 }}>
             {categories.map((cat) => (
               <Chip
                 key={cat}
@@ -208,18 +208,16 @@ export default function Home() {
                     : 'rgba(255,255,255,0.04)',
                   color: activeCategory === cat ? 'primary.light' : 'text.secondary',
                   border: `1px solid ${activeCategory === cat ? 'rgba(91,155,213,0.4)' : 'rgba(255,255,255,0.08)'}`,
-                  '&:hover': {
-                    background: 'rgba(91,155,213,0.12)',
-                  },
+                  '&:hover': { background: 'rgba(91,155,213,0.12)' },
                   transition: 'all 0.2s',
                 }}
               />
             ))}
           </Stack>
 
-          <Grid container spacing={3}>
+          <Grid container spacing={4}>
             {filtered.map((project, i) => (
-              <Grid item xs={12} sm={6} md={4} key={project.id}>
+              <Grid item xs={12} sm={6} key={project.id}>
                 <ProjectCard project={project} index={i} />
               </Grid>
             ))}

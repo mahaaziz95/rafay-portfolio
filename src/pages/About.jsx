@@ -32,13 +32,13 @@ const disciplines = [
 
 export default function About() {
   return (
-    <Box sx={{ py: { xs: 8, md: 12 } }}>
-      <Container maxWidth="lg">
+    <Box sx={{ py: { xs: 10, md: 16 } }}>
+      <Container maxWidth="lg" sx={{ px: { xs: 3, md: 6 } }}>
 
         {/* Header */}
         <Box
           sx={{
-            mb: 8,
+            mb: 12,
             animation: 'fadeUp 0.6s ease both',
             '@keyframes fadeUp': {
               from: { opacity: 0, transform: 'translateY(24px)' },
@@ -46,10 +46,10 @@ export default function About() {
             },
           }}
         >
-          <Typography variant="overline" color="primary.main" display="block" sx={{ mb: 1 }}>
+          <Typography variant="overline" color="primary.main" display="block" sx={{ mb: 2 }}>
             About Me
           </Typography>
-          <Typography variant="h2" sx={{ mb: 3, maxWidth: 600 }}>
+          <Typography variant="h2" sx={{ mb: 4, maxWidth: 600 }}>
             Engineer by training,<br />mechanic by passion
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 640, fontSize: '1.0625rem', lineHeight: 1.75 }}>
@@ -61,14 +61,14 @@ export default function About() {
         </Box>
 
         {/* Disciplines */}
-        <Box sx={{ mb: 10, animation: 'fadeUp 0.6s ease 100ms both' }}>
-          <Typography variant="h3" sx={{ mb: 4 }}>What I Do</Typography>
-          <Grid container spacing={3}>
+        <Box sx={{ mb: 14, animation: 'fadeUp 0.6s ease 100ms both' }}>
+          <Typography variant="h3" sx={{ mb: 5 }}>What I Do</Typography>
+          <Grid container spacing={4}>
             {disciplines.map(({ icon, title, desc }) => (
               <Grid item xs={12} sm={6} key={title}>
                 <Paper
                   sx={{
-                    p: 3,
+                    p: 4,
                     height: '100%',
                     background: 'rgba(91,155,213,0.04)',
                     border: '1px solid rgba(91,155,213,0.12)',
@@ -80,7 +80,7 @@ export default function About() {
                     },
                   }}
                 >
-                  <Box sx={{ color: 'primary.main', mb: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Box sx={{ color: 'primary.main', mb: 2, display: 'flex', alignItems: 'center', gap: 1.5 }}>
                     {icon}
                     <Typography variant="h4" component="h3">{title}</Typography>
                   </Box>
@@ -94,9 +94,9 @@ export default function About() {
         </Box>
 
         {/* Skills */}
-        <Box sx={{ mb: 10, animation: 'fadeUp 0.6s ease 200ms both' }}>
-          <Typography variant="h3" sx={{ mb: 4 }}>Technical Skills</Typography>
-          <Grid container spacing={4}>
+        <Box sx={{ mb: 14, animation: 'fadeUp 0.6s ease 200ms both' }}>
+          <Typography variant="h3" sx={{ mb: 6 }}>Technical Skills</Typography>
+          <Grid container spacing={5}>
             {skills.map(({ name, level }) => (
               <Grid item xs={12} sm={6} key={name}>
                 <Box sx={{ mb: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
@@ -127,7 +127,7 @@ export default function About() {
 
         {/* Tools */}
         <Box sx={{ animation: 'fadeUp 0.6s ease 300ms both' }}>
-          <Typography variant="h3" sx={{ mb: 3 }}>Equipment & Software</Typography>
+          <Typography variant="h3" sx={{ mb: 4 }}>Equipment & Software</Typography>
           <Stack direction="row" flexWrap="wrap" gap={1.5}>
             {tools.map((tool) => (
               <Chip
